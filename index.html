@@ -3,270 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Claude Code — Top Commands</title>
+  <title>Chatterbox</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: #f6f8fa;
       color: #1f2328;
-      padding: 40px 20px;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
     }
-
-    .container { max-width: 1100px; margin: 0 auto; }
-
-    header { text-align: center; margin-bottom: 36px; }
-    header h1 {
-      font-size: 28px;
+    h1 {
+      font-size: 36px;
       font-weight: 700;
       background: linear-gradient(135deg, #0969da, #8250df);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 8px;
     }
-    header p { color: #57606a; font-size: 13px; }
-
-    .legend {
+    p.subtitle {
+      color: #57606a;
+      font-size: 14px;
+      margin-bottom: 48px;
+    }
+    .grid {
       display: flex;
       gap: 20px;
-      justify-content: center;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      justify-content: center;
     }
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: #57606a;
-    }
-    .legend-dot {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .card {
       background: #ffffff;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-    }
-
-    thead tr {
-      background: #f0f3f6;
-    }
-    thead th {
-      padding: 14px 16px;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #57606a;
-      text-align: left;
-      border-bottom: 1px solid #d0d7de;
-    }
-    thead th:last-child { text-align: center; }
-
-    tbody tr {
-      border-bottom: 1px solid #eaeef2;
-      transition: background 0.15s;
-    }
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: #f6f8fa; }
-
-    td {
-      padding: 14px 16px;
-      font-size: 13px;
-      vertical-align: middle;
-    }
-
-    .cat-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-    }
-    .cat-session  { background: #ddf4ff; color: #0969da; }
-    .cat-context  { background: #dcfce7; color: #1a7f37; }
-    .cat-workflow { background: #f3e8ff; color: #8250df; }
-    .cat-cli      { background: #fff3bf; color: #9a6700; }
-
-    .cmd {
-      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
-      font-size: 12px;
-      font-weight: 600;
-      color: #0969da;
-      background: #f6f8fa;
-      padding: 4px 10px;
-      border-radius: 6px;
       border: 1px solid #d0d7de;
-      white-space: nowrap;
-    }
-
-    .what { color: #1f2328; line-height: 1.5; }
-    .when { color: #57606a; font-size: 12px; line-height: 1.5; }
-
-    .pop { text-align: center; font-size: 15px; letter-spacing: 1px; }
-
-    .section-header td {
-      padding: 8px 16px;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #8c959f;
-      background: #f6f8fa;
-      border-bottom: 1px solid #eaeef2;
-    }
-
-    footer {
+      border-radius: 12px;
+      padding: 28px 32px;
+      width: 220px;
       text-align: center;
-      margin-top: 28px;
-      font-size: 11px;
-      color: #8c959f;
+      text-decoration: none;
+      color: #1f2328;
+      transition: box-shadow 0.15s, transform 0.15s;
     }
-    footer a { color: #0969da; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    .card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+    .card .icon { font-size: 32px; margin-bottom: 12px; }
+    .card .name { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .card .desc { font-size: 12px; color: #57606a; line-height: 1.5; }
   </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <h1>Claude Code: Top Commands & Session Management</h1>
-    <p>Sorted by popularity · Compiled from Anthropic docs &amp; community tips</p>
-  </header>
-
-  <div class="legend">
-    <div class="legend-item"><div class="legend-dot" style="background:#0969da"></div>Session Management</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#1a7f37"></div>Context Control</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#8250df"></div>Workflow</div>
+  <h1>Chatterbox</h1>
+  <p class="subtitle">Tips, tools, and references</p>
+  <div class="grid">
+    <a class="card" href="claude/">
+      <div class="icon">🤖</div>
+      <div class="name">Claude Code</div>
+      <div class="desc">Top commands and session management reference</div>
+    </a>
+    <a class="card" href="demo/">
+      <div class="icon">🧪</div>
+      <div class="name">Demo</div>
+      <div class="desc">Experimental playground</div>
+    </a>
   </div>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Category</th>
-        <th>Command</th>
-        <th>What It Does</th>
-        <th>When to Use</th>
-        <th>Popularity</th>
-      </tr>
-    </thead>
-    <tbody>
-
-      <!-- Session Management -->
-      <tr class="section-header"><td colspan="5">⬤ Session Management</td></tr>
-      <tr>
-        <td><span class="cat-badge cat-session">Session</span></td>
-        <td><span class="cmd">/clear</span></td>
-        <td class="what">Wipe all conversation history, start with empty context (file edits remain)</td>
-        <td class="when">Switching to a completely new task</td>
-        <td class="pop">⭐⭐⭐⭐⭐</td>
-      </tr>
-      <tr>
-        <td><span class="cat-badge cat-session">Session</span></td>
-        <td><span class="cmd">/rewind &nbsp;(esc esc)</span></td>
-        <td class="what">Jump back to any previous message; everything after that point is dropped</td>
-        <td class="when">Claude tried a wrong approach — re-prompt with what you learned</td>
-        <td class="pop">⭐⭐⭐⭐⭐</td>
-      </tr>
-      <tr>
-        <td><span class="cat-badge cat-session">Session</span></td>
-        <td><span class="cmd">/init</span></td>
-        <td class="what">Initialize Claude Code in a project, scaffold CLAUDE.md</td>
-        <td class="when">First time setting up a new project</td>
-        <td class="pop">⭐⭐⭐⭐</td>
-      </tr>
-
-      <!-- Context Control -->
-      <tr class="section-header"><td colspan="5">⬤ Context Control</td></tr>
-      <tr>
-        <td><span class="cat-badge cat-context">Context</span></td>
-        <td><span class="cmd">/compact [instructions]</span></td>
-        <td class="what">Summarize conversation history in place. Steer with focus/drop instructions</td>
-        <td class="when">Context &gt;60–80%, same task continuing</td>
-        <td class="pop">⭐⭐⭐⭐⭐</td>
-      </tr>
-      <tr>
-        <td><span class="cat-badge cat-context">Context</span></td>
-        <td><span class="cmd">/cost</span></td>
-        <td class="what">Show current token usage and cost for the session</td>
-        <td class="when">Before deciding to compact or clear</td>
-        <td class="pop">⭐⭐⭐⭐</td>
-      </tr>
-      <tr>
-        <td><span class="cat-badge cat-context">Context</span></td>
-        <td><span class="cmd">/memory</span></td>
-        <td class="what">Save key context to persistent memory files that survive across sessions</td>
-        <td class="when">Important decisions or constraints to remember long-term</td>
-        <td class="pop">⭐⭐⭐</td>
-      </tr>
-
-      <!-- Workflow -->
-      <tr class="section-header"><td colspan="5">⬤ Workflow</td></tr>
-      <tr>
-        <td><span class="cat-badge cat-workflow">Workflow</span></td>
-        <td><span class="cmd">Subagent (ask explicitly)</span></td>
-        <td class="what">Spawn an agent with its own fresh context window. Only the final result returns to parent</td>
-        <td class="when">Work producing lots of intermediate output you won't need again</td>
-        <td class="pop">⭐⭐⭐⭐⭐</td>
-      </tr>
-      <tr>
-        <td><span class="cat-badge cat-workflow">Workflow</span></td>
-        <td><span class="cmd">/btw [question]</span></td>
-        <td class="what">Ask a side question mid-task without interrupting Claude's current work</td>
-        <td class="when">Quick clarification during a long-running task</td>
-        <td class="pop">⭐⭐⭐⭐</td>
-      </tr>
-      <tr>
-        <td><span class="cat-badge cat-workflow">Workflow</span></td>
-        <td><span class="cmd">/review</span></td>
-        <td class="what">Trigger a code review of recent changes</td>
-        <td class="when">After implementing a feature or fix</td>
-        <td class="pop">⭐⭐⭐⭐</td>
-      </tr>
-      <tr>
-        <td><span class="cat-badge cat-workflow">Workflow</span></td>
-        <td><span class="cmd">/commit-push-pr</span></td>
-        <td class="what">Commit, push, and open a PR in one command (popular custom slash command)</td>
-        <td class="when">End of a feature — used dozens of times daily by power users</td>
-        <td class="pop">⭐⭐⭐⭐</td>
-      </tr>
-      <tr>
-        <td><span class="cat-badge cat-workflow">Workflow</span></td>
-        <td><span class="cmd">/loop [interval] [cmd]</span></td>
-        <td class="what">Run a command on a recurring interval; each iteration gets its own context</td>
-        <td class="when">Polling deploys, checking CI, watching logs</td>
-        <td class="pop">⭐⭐⭐</td>
-      </tr>
-      <tr>
-        <td><span class="cat-badge cat-workflow">Workflow</span></td>
-        <td><span class="cmd">/help</span></td>
-        <td class="what">List all available slash commands</td>
-        <td class="when">Discovering what's available</td>
-        <td class="pop">⭐⭐</td>
-      </tr>
-
-    </tbody>
-  </table>
-
-  <footer>
-    <p>Sources:
-      <a href="https://computingforgeeks.com/claude-code-cheat-sheet/" target="_blank">Claude Code Cheat Sheet</a> ·
-      <a href="https://blog.dailydoseofds.com/p/10-must-use-slash-commands-in-claude" target="_blank">10 Must-use Commands</a> ·
-      <a href="https://github.com/ykdojo/claude-code-tips" target="_blank">45 Community Tips</a> ·
-      <a href="https://twitter-thread.com/t/2007179832300581177" target="_blank">Boris Cherny (Creator)</a> ·
-      <a href="https://agenticcoding.substack.com/p/32-claude-code-tips-from-basics-to" target="_blank">32 Tips — Agentic Coding</a>
-    </p>
-  </footer>
-</div>
 </body>
 </html>
